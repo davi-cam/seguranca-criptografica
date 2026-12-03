@@ -83,4 +83,4 @@ O teste de interoperabilidade confirmou que a ferramenta avaliada consegue verif
 
 **Classificação final: Conforme**, pois todos os testes obrigatórios foram aprovados, sem reprovações ou bloqueios.
 
-**Comunicação via GitHub:** o link da Issue de avaliação será inserido após sua abertura.
+**Comunicação via GitHub:** [Issue de validação cruzada #1](https://github.com/vitopsss/seguranca-trabalho-etapa1/issues/1).
