@@ -1,0 +1,60 @@
+Nota de publicação: caminhos de usuário e metadados pessoais foram anonimizados. Os resultados dos testes foram preservados.
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> python --version
+Python 3.13.17
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> python -m venv .venv
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1 : O arquivo C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1\.venv\Scripts\Activate.ps1 não pode ser carregado porque a execução 
+de scripts foi desabilitada neste sistema. Para obter mais informações, consulte about_Execution_Policies em https://go.microsoft.com/fwlink/?LinkID=135170.
+No linha:1 caractere:1
++ .\.venv\Scripts\Activate.ps1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ErrodeSegurança: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe --version
+Python 3.13.17
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Collecting cryptography<51,>=42 (from -r requirements.txt (line 1))
+  Downloading cryptography-50.0.2-cp311-abi3-win_amd64.whl.metadata (4.4 kB)
+Collecting cffi>=2.0.0 (from cryptography<51,>=42->-r requirements.txt (line 1))
+  Using cached cffi-2.1.1-cp313-cp313-win_amd64.whl.metadata (2.6 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography<51,>=42->-r requirements.txt (line 1))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading cryptography-50.0.2-cp311-abi3-win_amd64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 14.6 MB/s  0:00:00
+Using cached cffi-2.1.1-cp313-cp313-win_amd64.whl (185 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: pycparser, cffi, cryptography
+Successfully installed cffi-2.1.1 cryptography-50.0.2 pycparser-3.12
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1\.venv\Scripts\python.exe -m pip install --upgrade pip
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py --help
+usage: seguranca [-h] comando ...
+
+Integridade (SHA-256) e assinatura digital (Ed25519) de arquivos.
+
+positional arguments:
+  comando
+    keygen    gera um par de chaves Ed25519
+    hash      calcula o SHA-256 de um arquivo
+    check     compara o SHA-256 com uma referência
+    sign      assina um arquivo
+    verify    verifica a assinatura de um arquivo
+
+options:
+  -h, --help  show this help message and exit
+
+Saída: 0 sucesso; 1 verificação falhou; 2 erro de uso ou execução.
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe -m pip show cryptography
+Name: cryptography
+Version: 50.0.2
+Summary: cryptography is a package which provides cryptographic recipes and primitives to Python developers.
+Home-page: https://github.com/pyca/cryptography
+Author: 
+Author-email: The Python Cryptographic Authority and individual contributors <cryptography-dev@python.org>
+License-Expression: Apache-2.0 OR BSD-3-Clause
+Location: C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1\.venv\Lib\site-packages
+Requires: cffi
+Required-by: 
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> 

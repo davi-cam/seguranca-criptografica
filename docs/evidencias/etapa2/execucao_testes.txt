@@ -1,0 +1,304 @@
+Nota de publicação: caminhos de usuário e metadados pessoais foram anonimizados. Os resultados dos testes foram preservados.
+A transcrição automática não capturou várias saídas de programas externos. O complemento ao final reproduz saídas enviadas pelo grupo a partir do terminal durante os testes; não faz parte da transcrição automática.
+
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261203052012
+Nome de Usuário: [omitido por privacidade]
+Executar como Usuário: [omitido por privacidade]
+Nome da Configuração: 
+Computador: [nome omitido] (Microsoft Windows NT 10.0.26200.0)
+Aplicativo Host: [omitido por privacidade]
+ID do Processo: [omitido por privacidade]
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é ..\evidencias\execucao_testes.txt
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py hash exemplos/documento.txt
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Get-FileHash exemplos/documento.txt -Algorithm SHA256
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          391EE62FF3BB353A88B0C3AEFA0D9CB9D58C7B5068FF05F8373FFF14BD62B73D       C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1\exemplos\documento.txt
+
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Copy-Item exemplos/documento.txt ..\evidencias\documento_alterado.txt
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Add-Content ..\evidencias\documento_alterado.txt "Alteracao para o teste T03."
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py hash ..\evidencias\documento_alterado.txt
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py check ..\evidencias\documento_alterado.txt 391ee62ff3bb353a88b0c3aefa0d9cb9d58c7b5068ff05f8373fff14bd62b73d
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> $LASTEXITCODE
+1
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py keygen ..\evidencias\chave_privada.pem ..\evidencias\chave_publica.pem
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> $LASTEXITCODE
+0
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Get-ChildItem ..\evidencias\*.pem
+
+
+    Diretório: C:\Users\[usuario]\ValidacaoCriptografica\evidencias
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        03/12/2026     05:23            119 chave_privada.pem
+-a----        03/12/2026     05:23            113 chave_publica.pem
+
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Get-Content ..\evidencias\chave_privada.pem -TotalCount 1
+Get-Content ..\evidencias\chave_publica.pem -TotalCount 1
+-----BEGIN PRIVATE KEY-----
+-----BEGIN PUBLIC KEY-----
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe -c "from cryptography.hazmat.primitives.serialization import load_pem_private_key, load_pem_public_key; print(type(load_pem_private_key(open('../evidencias/chave_privada.pem','rb').read(), None)).__name__); print(type(load_pem_public_key(open('../evidencias/chave_publica.pem','rb').read())).__name__)"
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py sign exemplos/documento.txt ..\evidencias\chave_privada.pem ..\evidencias\assinatura.sig
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> $LASTEXITCODE
+0
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> (Get-Item ..\evidencias\assinatura.sig).Length
+64
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py verify exemplos/documento.txt ..\evidencias\chave_publica.pem ..\evidencias\assinatura.sig
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> $LASTEXITCODE
+0
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Copy-Item exemplos/documento.txt ..\evidencias\documento_t06.txt
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Add-Content ..\evidencias\documento_t06.txt "Alteracao posterior a assinatura."
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py verify ..\evidencias\documento_t06.txt ..\evidencias\chave_publica.pem ..\evidencias\assinatura.sig
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> $LASTEXITCODE
+1
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py keygen ..\evidencias\chave_privada_t07.pem ..\evidencias\chave_publica_t07.pem
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py verify exemplos/documento.txt ..\evidencias\chave_publica_t07.pem ..\evidencias\assinatura.sig
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> $LASTEXITCODE
+1
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> ASSINATURA INVÁLIDA
+1
+ASSINATURA : O termo 'ASSINATURA' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa 
+operável. Verifique a grafia do nome ou, se um caminho tiver sido incluído, veja se o caminho está correto e tente 
+novamente.
+No linha:1 caractere:1
++ ASSINATURA INVÁLIDA
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ASSINATURA:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ASSINATURA : O termo 'ASSINATURA' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa operável. Verifique a grafia do nome ou, se um caminho tiver
+sido incluído, veja se o caminho está correto e tente novamente.
+No linha:1 caractere:1
++ ASSINATURA INVÁLIDA
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ASSINATURA:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+1
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe "$HOME\seguranca-criptografica\cryptosafe.py" --help
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Get-Content "$HOME\seguranca-criptografica\README.md" -Encoding UTF8
+CrypSafe
+
+CrypSafe é uma ferramenta de linha de comando para calcular e comparar hashes SHA-256 e assinar arquivos com Ed25519. (nome qualquer q eu botei kk)
+
+Integrantes: Davi Camargo e Ester Lohana.
+
+Instalação
+
+Na pasta do projeto, use Python 3.11 ou superior com pip e venv.
+
+PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe cryptosafe.py --help
+```
+
+Bash (Linux ou macOS)
+
+```bash
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python cryptosafe.py --help
+```
+
+Comandos
+
+Execute cryptosafe.py com o Python do ambiente, seguido do subcomando e dos argumentos na ordem abaixo. Use aspas em caminhos com espaços.
+
+- keygen CHAVE_PRIVADA CHAVE_PUBLICA. Gera chaves Ed25519 em PEM: privada PKCS#8 sem senha e pública SubjectPublicKeyInfo. (R01)
+- hash ARQUIVO. Exibe o SHA-256 em 64 caracteres hexadecimais minúsculos. (R02)
+- check ARQUIVO HASH_REFERENCIA. Compara o SHA-256 com uma referência no mesmo formato. (R03)
+- sign ARQUIVO CHAVE_PRIVADA ASSINATURA. Assina os bytes originais com Ed25519, sem pré-hash, e grava uma assinatura binária de 64 bytes. (R04)
+- verify ARQUIVO CHAVE_PUBLICA ASSINATURA. Usa a chave pública para validar a assinatura, rejeitando arquivos alterados e assinaturas inválidas. (R05, R06)
+
+O programa lê os arquivos em modo binário. Usa hashlib para SHA-256 e cryptography para Ed25519, com a versão fixada em requirements.txt. keygen e sign exigem caminhos de saída novos. Guarde as chaves privadas fora do repositório.
+
+Códigos de saída: 0 para sucesso, 1 para hash divergente ou assinatura inválida e 2 para erro, como caminho inválido, arquivo inexistente, chave incompatível ou referência malformada.
+
+Demonstração
+
+Os exemplos usam a declaração fictícia em exemplos/declaracao.txt. Após a alteração da cópia, check e verify devem retornar 1.
+
+PowerShell
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$arquivo = 'exemplos/declaracao.txt'
+$demo = Join-Path ([System.IO.Path]::GetTempPath()) ('cryp-safe-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $demo | Out-Null
+
+$privada = Join-Path $demo 'privada.pem'
+$publica = Join-Path $demo 'publica.pem'
+$assinatura = Join-Path $demo 'declaracao.sig'
+$alterado = Join-Path $demo 'declaracao-alterada.txt'
+
+$referencia = & $python cryptosafe.py hash $arquivo
+$referencia
+& $python cryptosafe.py check $arquivo $referencia
+& $python cryptosafe.py keygen $privada $publica
+& $python cryptosafe.py sign $arquivo $privada $assinatura
+& $python cryptosafe.py verify $arquivo $publica $assinatura
+
+Copy-Item -LiteralPath $arquivo -Destination $alterado
+Add-Content -LiteralPath $alterado -Value 'Texto acrescentado depois da assinatura.'
+& $python cryptosafe.py check $alterado $referencia
+$LASTEXITCODE
+& $python cryptosafe.py verify $alterado $publica $assinatura
+$LASTEXITCODE
+```
+
+Bash
+
+```bash
+python=./.venv/bin/python
+arquivo=exemplos/declaracao.txt
+demo=$(mktemp -d)
+
+referencia=$("$python" cryptosafe.py hash "$arquivo")
+printf '%s\n' "$referencia"
+"$python" cryptosafe.py check "$arquivo" "$referencia"
+"$python" cryptosafe.py keygen "$demo/privada.pem" "$demo/publica.pem"
+"$python" cryptosafe.py sign "$arquivo" "$demo/privada.pem" "$demo/declaracao.sig"
+"$python" cryptosafe.py verify "$arquivo" "$demo/publica.pem" "$demo/declaracao.sig"
+
+cp "$arquivo" "$demo/declaracao-alterada.txt"
+printf '\n%s\n' 'Texto acrescentado depois da assinatura.' >> "$demo/declaracao-alterada.txt"
+"$python" cryptosafe.py check "$demo/declaracao-alterada.txt" "$referencia" || printf 'Código: %s\n' "$?"
+"$python" cryptosafe.py verify "$demo/declaracao-alterada.txt" "$demo/publica.pem" "$demo/declaracao.sig" || printf 'Código: %s\n' "$?"
+```
+
+Testes
+
+No PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+No Bash:
+
+```bash
+./.venv/bin/python -m unittest discover -s tests -v
+```
+
+A suíte cobre os seis testes obrigatórios (TI01 a TI06) e três casos de erro. Consulte o relatório técnico em docs/RELATORIO_TECNICO.md para ver os resultados, as evidências e as limitações.
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe "$HOME\seguranca-criptografica\cryptosafe.py" keygen ..\evidencias\privada_t08.pem ..\evidencias\publica_t08.pem
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe "$HOME\seguranca-criptografica\cryptosafe.py" sign exemplos/documento.txt ..\evidencias\privada_t08.pem ..\evidencias\assinatura_t08.sig
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> (Get-Item ..\evidencias\assinatura_t08.sig).Length
+64
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe "$HOME\seguranca-criptografica\cryptosafe.py" verify exemplos/documento.txt ..\evidencias\publica_t08.pem ..\evidencias\assinatura_t08.sig
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> $LASTEXITCODE
+0
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> .\.venv\Scripts\python.exe src/seguranca.py verify exemplos/documento.txt ..\evidencias\publica_t08.pem ..\evidencias\assinatura_t08.sig
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> $LASTEXITCODE
+0
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version
+
+Caption                  Version
+-------                  -------
+Microsoft Windows 11 Pro 10.0.26200
+
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> git status
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> git -C "$HOME\seguranca-criptografica" log -1 --oneline
+git -C "$HOME\seguranca-criptografica" status --short
+
+
+PS C:\Users\[usuario]\ValidacaoCriptografica\seguranca-trabalho-etapa1> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261203124306
+**********************
+
+================================================================
+COMPLEMENTO — SAÍDAS DO TERMINAL COPIADAS DURANTE A EXECUÇÃO
+Fonte: saídas fornecidas pelo grupo avaliador no chat em 03/12/2026.
+Trechos selecionados; não representam uma nova execução.
+================================================================
+
+T02 — hash pela ferramenta avaliada
+391ee62ff3bb353a88b0c3aefa0d9cb9d58c7b5068ff05f8373fff14bd62b73d
+
+T03 — hash após alteração e comando check
+cd1fcddada409314b18183f78ed9ba4c5c13ff9c7ab803a43fd7169d81332def
+HASH DIVERGENTE: o arquivo não corresponde à referência.
+Calculado : cd1fcddada409314b18183f78ed9ba4c5c13ff9c7ab803a43fd7169d81332def
+Referência: 391ee62ff3bb353a88b0c3aefa0d9cb9d58c7b5068ff05f8373fff14bd62b73d
+Código de saída registrado: 1
+
+T04 — keygen e identificação das chaves
+Chave privada gravada em: ..\evidencias\chave_privada.pem
+Chave pública gravada em: ..\evidencias\chave_publica.pem
+Atenção: a chave privada não tem senha. Não compartilhe nem versione.
+Código de saída registrado: 0
+Ed25519PrivateKey
+Ed25519PublicKey
+
+T05 — sign e verify
+Assinatura gravada em: ..\evidencias\assinatura.sig
+Código de saída de sign registrado: 0
+Tamanho registrado: 64 bytes
+ASSINATURA VÁLIDA
+Código de saída de verify registrado: 0
+
+T06 — verify após alteração
+ASSINATURA INVÁLIDA
+Código de saída registrado: 1
+
+T07 — keygen e verify com outra chave pública
+Chave privada gravada em: ..\evidencias\chave_privada_t07.pem
+Chave pública gravada em: ..\evidencias\chave_publica_t07.pem
+Atenção: a chave privada não tem senha. Não compartilhe nem versione.
+ASSINATURA INVÁLIDA
+Código de saída registrado: 1
+Nota: o erro posterior de comando do PowerShell ocorreu ao colar a mensagem esperada como comando; não pertence ao resultado da ferramenta.
+
+T08 — CrypSafe (keygen, sign, verify) e ferramenta avaliada (verify)
+Par de chaves Ed25519 gerado.
+Assinatura gerada.
+Tamanho registrado: 64 bytes
+Assinatura válida.
+Código de saída de verify do CrypSafe registrado: 0
+ASSINATURA VÁLIDA
+Código de saída de verify da ferramenta avaliada registrado: 0
+
+Verificação final do repositório avaliado (git status)
+HEAD detached at v1.0-entrega
+nothing to commit, working tree clean
+
+Versão do CrypSafe (git log -1 --oneline)
+1c3c5ec (HEAD -> main, tag: v1.0-entrega, origin/main) Update README.md
+O comando git status --short do CrypSafe não apresentou saída naquele momento.
